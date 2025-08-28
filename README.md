@@ -10,7 +10,7 @@ It uses a **frontend (HTML + JavaScript)** for input and displaying results, and
 
 The system uses the following Google Sheets spreadsheet as its backend:
 
-🔗 Google Sheets – Local Business Scraper Data
+🔗 Google Sheets – https://docs.google.com/spreadsheets/d/1RrkZTiz2HmgqwZcrx9iIOZsfSTclBR8Tz_wFNbgCwbE/edit?usp=sharing
 
 This spreadsheet contains two sheets:
 
@@ -131,5 +131,6 @@ logs – execution and error logs
 * **Data Privacy:** Do not collect sensitive or personal data without proper consent.
 * **Copyright:** Be mindful of copyright restrictions when storing or redistributing scraped data.
 * **Disclaimer:** This project is for **educational purposes only**. Users are responsible for ensuring compliance with all applicable laws and service terms.
+
 
 
