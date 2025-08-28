@@ -6,6 +6,20 @@ It uses a **frontend (HTML + JavaScript)** for input and displaying results, and
 
 ---
 
+## Database (Google Sheets)
+
+The system uses the following Google Sheets spreadsheet as its backend:
+
+🔗 Google Sheets – Local Business Scraper Data
+
+This spreadsheet contains two sheets:
+
+Business Listings – the main dataset of scraped businesses
+
+logs – execution and error logs
+
+---
+
 ## Deliverables
 
 1. **Automation Script with Configuration Options and Error Logging:**
@@ -117,4 +131,5 @@ It uses a **frontend (HTML + JavaScript)** for input and displaying results, and
 * **Data Privacy:** Do not collect sensitive or personal data without proper consent.
 * **Copyright:** Be mindful of copyright restrictions when storing or redistributing scraped data.
 * **Disclaimer:** This project is for **educational purposes only**. Users are responsible for ensuring compliance with all applicable laws and service terms.
+
 
