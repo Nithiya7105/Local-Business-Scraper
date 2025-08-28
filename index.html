@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title> Vleafy's Local Business Scraper</title>
+  <style>
+    /* ===== Global Styles ===== */
+    body { 
+      font-family: "Segoe UI", Arial, sans-serif; 
+      margin: 0; 
+      background:#f3f4f6; 
+      color:#1f2937; 
+    }
+
+    h1, h2 { font-weight:700; }
+
+    /* ===== Header ===== */
+    .header {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: white;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    }
+    .header h1 { margin:0; font-size:28px; }
+    .header p { margin:6px 0 0; font-size:15px; opacity:0.9; }
+
+    /* ===== Main Container ===== */
+    .container { 
+      max-width:900px; 
+      margin:30px auto; 
+      background:white; 
+      padding:28px; 
+      border-radius:14px; 
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    label { font-weight:600; margin-top:14px; display:block; color:#374151; }
+    input[type="text"], select { 
+      width:100%; 
+      padding:10px 12px; 
+      margin-top:6px; 
+      border:1px solid #d1d5db; 
+      border-radius:8px; 
+      font-size:15px; 
+      transition:border-color 0.2s;
+    }
+    input:focus, select:focus { 
+      border-color:#2563eb; 
+      outline:none; 
+      box-shadow:0 0 0 3px rgba(37,99,235,0.2);
+    }
+
+    /* ===== Button ===== */
+    button { 
+      margin-top:20px; 
+      padding:12px 20px; 
+      border:0; 
+      border-radius:10px; 
+      cursor:pointer; 
+      background: linear-gradient(135deg,#2563eb,#1d4ed8); 
+      color:white; 
+      font-weight:600; 
+      font-size:15px; 
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    button:hover { 
+      transform: translateY(-2px);
+      box-shadow:0 6px 16px rgba(37,99,235,0.3);
+    }
+
+    /* ===== Layout Row ===== */
+    .row { display:flex; gap:14px; align-items:flex-end; margin-top:14px; flex-wrap:wrap; }
+    .col { flex:1; }
+
+    /* ===== Messages ===== */
+    .loading { color:#2563eb; margin-top:12px; font-weight:500; display:none; }
+    .error { color:#dc2626; margin-top:12px; font-weight:500; }
+
+    /* ===== Results ===== */
+    #results { margin-top:28px; }
+    #results h2 { margin-bottom:14px; font-size:22px; color:#1e293b; }
+
+    /* ===== Business Card ===== */
+    .business-card { 
+      border:1px solid #e5e7eb; 
+      padding:18px; 
+      border-radius:12px; 
+      margin-top:16px; 
+      background:#ffffff; 
+      transition: box-shadow 0.2s, transform 0.2s; 
+    }
+    .business-card:hover { 
+      box-shadow:0 6px 18px rgba(0,0,0,0.1); 
+      transform: translateY(-3px); 
+    }
+    .business-card h3 { margin:0 0 8px; color:#111827; font-size:18px; }
+    .business-card p { margin:6px 0; font-size:14px; color:#374151; }
+    .business-card strong { color:#111827; }
+
+    /* Rating colors */
+    .rating { color:#f59e0b; font-weight:600; }
+    .reviews { color:#6b7280; font-size:13px; }
+
+    /* Links */
+    .business-card a { color:#2563eb; text-decoration:none; }
+    .business-card a:hover { text-decoration:underline; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Local Business Scraper</h1>
+    <p>Find businesses from Google Maps and save them to Google Sheets</p>
+  </div>
+
+  <div class="container">
+    <label for="businessType">Business Type</label>
+    <input id="businessType" type="text" placeholder="e.g. restaurants, plumbers" value="restaurants">
+
+    <label for="location">Location</label>
+    <input id="location" type="text" placeholder="e.g. New York, NY" value="New York, NY">
+
+    <div class="row">
+      <div class="col">
+        <label for="maxResults">Max results</label>
+        <select id="maxResults">
+          <option value="10">10</option>
+          <option value="25" selected>25</option>
+          <option value="50">50</option>
+        </select>
+      </div>
+      <div class="col">
+        <button id="scrapeButton">Scrape Businesses</button>
+      </div>
+    </div>
+
+    <p class="loading" id="loading">Scraping... please wait ~15s.</p>
+    <p class="error" id="error"></p>
+
+    <div id="results">
+      <h2>Scraped Businesses</h2>
+      <div id="businessList"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
